@@ -1,0 +1,77 @@
+<%- include('partials/header') %>
+
+  <section class="section" style="padding-top: 8rem;">
+    <div class="container">
+      <span class="eyebrow">Get in Touch</span>
+      <h2 class="section-heading">Contact Shivay Group</h2>
+      <p class="section-sub">Have a question about a property, a construction project, or anything else? Send us a message and we'll get back to you.</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4.8rem;">
+        <div>
+          <div class="form-card">
+            <div id="contact-alert"></div>
+            <form id="contact-form">
+              <div class="form-group">
+                <label for="c-name">Your Name</label>
+                <input type="text" id="c-name" required />
+              </div>
+              <div class="form-group">
+                <label for="c-email">Email</label>
+                <input type="email" id="c-email" required />
+              </div>
+              <div class="form-group">
+                <label for="c-phone">Phone</label>
+                <input type="tel" id="c-phone" required />
+              </div>
+              <div class="form-group">
+                <label for="c-message">Message</label>
+                <textarea id="c-message" required placeholder="How can we help?"></textarea>
+              </div>
+              <button type="submit" class="btn btn--brick btn--block">Send Message</button>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <div class="spec-grid" style="grid-template-columns: 1fr; margin-top: 0;">
+            <div class="spec-item">
+              <div class="spec-item__label">Office Address</div>
+              <div class="spec-item__value" style="font-size: 1.6rem;">Shivay Group of Companies, Main Office, City, State</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-item__label">Phone</div>
+              <div class="spec-item__value" style="font-size: 1.6rem;">+91 00000 00000</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-item__label">Email</div>
+              <div class="spec-item__value" style="font-size: 1.6rem;">info@shivaygroup.com</div>
+            </div>
+          </div>
+          <div id="contact-map" style="margin-top: 2rem;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<%- include('partials/footer') %>
+<script src="/js/main.js"></script>
+
+<% if (googleMapsApiKey) { %>
+<script>
+  function initContactMap() {
+    // Placeholder office coordinates — replace with the real office
+    // location once available.
+    const position = { lat: 22.7196, lng: 75.8577 };
+    const map = new google.maps.Map(document.getElementById('contact-map'), {
+      zoom: 15,
+      center: position
+    });
+    new google.maps.Marker({ position, map, title: 'Shivay Group of Companies' });
+  }
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<%= googleMapsApiKey %>&callback=initContactMap" async defer></script>
+<% } else { %>
+<script>
+  document.getElementById('contact-map').innerHTML = '<div class="empty-state">Map requires a Google Maps API key.</div>';
+</script>
+<% } %>

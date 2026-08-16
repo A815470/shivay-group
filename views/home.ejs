@@ -1,0 +1,110 @@
+<%- include('partials/header') %>
+
+  <section class="hero">
+    <div class="hero__inner">
+      <span class="hero__eyebrow">Shivay Group of Companies</span>
+      <h1 class="hero__title">Properties and construction, built on <em>trust</em>.</h1>
+      <p class="hero__text">From plots and farmhouses to full-scale construction — one company, two divisions, decades of commitment to quality and excellence.</p>
+      <div class="hero__actions">
+        <a href="/properties" class="btn btn--gold">Browse Properties</a>
+        <a href="/construction" class="btn btn--outline-light">Construction Services</a>
+        <a href="/sell-property" class="btn btn--outline-light">List Your Property</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">What We Do</span>
+      <h2 class="section-heading">Two divisions, one standard of quality</h2>
+      <p class="section-sub">Whether you're looking for a plot to buy, a shop to rent, or a builder for your next construction project — Shivay Group covers it end to end.</p>
+      <div class="divisions">
+        <div class="division-card">
+          <div class="division-card__img" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800')">
+            <span class="division-card__label">Division 01</span>
+          </div>
+          <div class="division-card__body">
+            <h3>Properties</h3>
+            <p>Plots, houses, shops, farmhouses, and commercial spaces — for rent or for sale, across every category you need.</p>
+            <a href="/properties" class="btn btn--outline">View Properties</a>
+          </div>
+        </div>
+        <div class="division-card">
+          <div class="division-card__img" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800')">
+            <span class="division-card__label">Division 02</span>
+          </div>
+          <div class="division-card__body">
+            <h3>Construction</h3>
+            <p>From farmhouse and hotel construction to plumbing and electric fitting — 17 services covering your entire build.</p>
+            <a href="/construction" class="btn btn--outline">View Services</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">Featured Listings</span>
+      <h2 class="section-heading">Properties worth a closer look</h2>
+      <p class="section-sub">A selection of our current listings across plots, houses, shops, and farmhouses.</p>
+
+      <% if (properties && properties.length > 0) { %>
+        <div class="property-grid">
+          <% properties.forEach(property => { %>
+            <a href="/properties/<%= property.slug %>" class="property-card">
+              <div class="property-card__img-wrap">
+                <img src="/img/properties/<%= property.imageCover %>" alt="<%= property.title %>" onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600'" />
+                <span class="property-card__badge <%= property.listingType === 'sale' ? 'property-card__badge--sale' : '' %>">
+                  For <%= property.listingType %>
+                </span>
+              </div>
+              <div class="property-card__body">
+                <h3 class="property-card__title"><%= property.title %></h3>
+                <div class="property-card__location">📍 <%= property.location.city || property.location.address %></div>
+                <div class="property-card__meta">
+                  <span><%= property.area %> <%= property.areaUnit %></span>
+                  <span><%= property.category %></span>
+                </div>
+                <div class="property-card__footer">
+                  <div class="property-card__price">
+                    ₹<%= property.price.toLocaleString('en-IN') %>
+                    <% if (property.listingType === 'rent') { %><span>/month</span><% } %>
+                  </div>
+                </div>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">No properties listed yet. Check back soon.</div>
+      <% } %>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Construction Services</span>
+      <h2 class="section-heading">Everything your build needs</h2>
+      <p class="section-sub">A quick look at some of our construction services — 17 in total, from structure to finishing.</p>
+
+      <% if (services && services.length > 0) { %>
+        <div class="service-grid">
+          <% services.forEach((service, i) => { %>
+            <div class="service-card">
+              <div class="service-card__number"><%= String(i + 1).padStart(2, '0') %></div>
+              <h3><%= service.name %></h3>
+              <p><%= service.description %></p>
+            </div>
+          <% }) %>
+        </div>
+        <div class="text-center" style="margin-top: 4rem;">
+          <a href="/construction" class="btn btn--brick">View All Services</a>
+        </div>
+      <% } else { %>
+        <div class="empty-state">Services coming soon.</div>
+      <% } %>
+    </div>
+  </section>
+
+<%- include('partials/footer') %>

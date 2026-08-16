@@ -1,0 +1,43 @@
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Shivay<span>Group</span></div>
+          <p>Properties and construction, built on trust. Led by Lakhan Lal Rai, serving quality, trust, commitment, and excellence in every project.</p>
+        </div>
+        <div>
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="/properties">Properties</a></li>
+            <li><a href="/construction">Construction Services</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <ul>
+            <li>Shivay Group of Companies</li>
+            <li>Office address, City, State</li>
+            <li>+91 00000 00000</li>
+            <li>info@shivaygroup.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        &copy; <%= new Date().getFullYear() %> Shivay Group of Companies. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (navToggle) {
+      navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('nav__links--open');
+      });
+    }
+  </script>
+</body>
+</html>

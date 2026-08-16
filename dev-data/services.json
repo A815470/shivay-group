@@ -1,0 +1,19 @@
+[
+  { "name": "Farmhouse Construction", "category": "construction", "description": "Complete farmhouse construction from foundation to finishing, built for both comfort and durability.", "displayOrder": 1 },
+  { "name": "Residential House Construction", "category": "construction", "description": "Full-service home construction — design, structure, and finishing tailored to your family's needs.", "displayOrder": 2 },
+  { "name": "Shop & Commercial Construction", "category": "construction", "description": "Retail and commercial space construction built for footfall, durability, and code compliance.", "displayOrder": 3 },
+  { "name": "Hotel & Resort Construction", "category": "construction", "description": "End-to-end hotel and resort construction, from civil work to guest-ready finishing.", "displayOrder": 4 },
+  { "name": "Plumbing Services", "category": "fitting", "description": "Complete plumbing installation and repair — water supply, drainage, and fixture fitting.", "displayOrder": 5 },
+  { "name": "Electrical Fitting & Wiring", "category": "fitting", "description": "Safe, code-compliant electrical wiring, panel installation, and fixture fitting.", "displayOrder": 6 },
+  { "name": "Interior Designing", "category": "renovation", "description": "Space planning, material selection, and full interior execution for homes and commercial spaces.", "displayOrder": 7 },
+  { "name": "Painting & Waterproofing", "category": "renovation", "description": "Interior and exterior painting paired with waterproofing to protect the structure long-term.", "displayOrder": 8 },
+  { "name": "Tile & Flooring Work", "category": "fitting", "description": "Flooring installation across tile, marble, vitrified, and wooden finishes.", "displayOrder": 9 },
+  { "name": "False Ceiling Work", "category": "fitting", "description": "Gypsum and POP false ceiling design and installation for a polished interior finish.", "displayOrder": 10 },
+  { "name": "Boundary Wall Construction", "category": "construction", "description": "Secure, durable boundary wall construction for plots, farmhouses, and commercial sites.", "displayOrder": 11 },
+  { "name": "Renovation & Remodeling", "category": "renovation", "description": "Structural and cosmetic renovation to modernize and extend the life of existing properties.", "displayOrder": 12 },
+  { "name": "Structural Repair & Strengthening", "category": "renovation", "description": "Assessment and repair of structural issues — cracks, seepage, and load-bearing concerns.", "displayOrder": 13 },
+  { "name": "Landscaping & Garden Design", "category": "other", "description": "Outdoor space design and execution for farmhouses, homes, and commercial properties.", "displayOrder": 14 },
+  { "name": "Modular Kitchen Installation", "category": "fitting", "description": "Custom modular kitchen design, fabrication, and installation.", "displayOrder": 15 },
+  { "name": "Solar Panel Installation", "category": "fitting", "description": "Rooftop solar installation and setup for residential and commercial properties.", "displayOrder": 16 },
+  { "name": "Site Supervision & Project Management", "category": "other", "description": "End-to-end project oversight — timelines, quality checks, and vendor coordination.", "displayOrder": 17 }
+]

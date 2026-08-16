@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+
+  <section class="hero" style="padding: 8rem 0 6rem;">
+    <div class="hero__inner">
+      <span class="hero__eyebrow">Construction Division</span>
+      <h1 class="hero__title" style="font-size: 4.4rem;">Building it right, from the ground up.</h1>
+      <p class="hero__text">From farmhouse and hotel construction to plumbing and electric fitting — every service your project needs, under one roof.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <% if (services && services.length > 0) { %>
+        <div class="service-grid">
+          <% services.forEach((service, i) => { %>
+            <div class="service-card">
+              <div class="service-card__number"><%= String(i + 1).padStart(2, '0') %></div>
+              <h3><%= service.name %></h3>
+              <p><%= service.description %></p>
+              <details style="margin-top: 2rem;">
+                <summary style="cursor: pointer; font-family: var(--font-mono); font-size: 1.2rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-brick);">
+                  Request a Quote
+                </summary>
+                <div style="margin-top: 1.6rem;">
+                  <div id="quote-alert-<%= service._id %>"></div>
+                  <form class="quote-form" data-service-id="<%= service._id %>">
+                    <div class="form-group">
+                      <input type="text" class="q-name" placeholder="Your Name" required />
+                    </div>
+                    <div class="form-group">
+                      <input type="email" class="q-email" placeholder="Email" required />
+                    </div>
+                    <div class="form-group">
+                      <input type="tel" class="q-phone" placeholder="Phone" required />
+                    </div>
+                    <div class="form-group">
+                      <textarea class="q-message" placeholder="Tell us about your project" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--brick btn--block">Send Request</button>
+                  </form>
+                </div>
+              </details>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">Services coming soon.</div>
+      <% } %>
+    </div>
+  </section>
+
+<%- include('partials/footer') %>
+<script src="/js/main.js"></script>

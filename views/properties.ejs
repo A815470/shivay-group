@@ -1,0 +1,113 @@
+<%- include('partials/header') %>
+
+  <section class="section" style="padding-top: 5.6rem;">
+    <div class="container">
+      <span class="eyebrow">All Listings</span>
+      <h2 class="section-heading">Find your property</h2>
+      <p class="section-sub">Search by location, category, or whether you're looking to rent or buy.</p>
+
+      <form class="filter-bar" method="GET" action="/properties">
+        <div>
+          <label for="keyword">Search</label>
+          <input type="text" id="keyword" name="keyword" placeholder="Location, title, keyword..." value="<%= query.keyword || '' %>" />
+        </div>
+        <div>
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">All</option>
+            <option value="plot" <%= query.category === 'plot' ? 'selected' : '' %>>Plot</option>
+            <option value="house" <%= query.category === 'house' ? 'selected' : '' %>>House</option>
+            <option value="shop" <%= query.category === 'shop' ? 'selected' : '' %>>Shop</option>
+            <option value="farmhouse" <%= query.category === 'farmhouse' ? 'selected' : '' %>>Farmhouse</option>
+            <option value="commercial" <%= query.category === 'commercial' ? 'selected' : '' %>>Commercial</option>
+          </select>
+        </div>
+        <div>
+          <label for="listingType">Rent / Sale</label>
+          <select id="listingType" name="listingType">
+            <option value="">Both</option>
+            <option value="rent" <%= query.listingType === 'rent' ? 'selected' : '' %>>For Rent</option>
+            <option value="sale" <%= query.listingType === 'sale' ? 'selected' : '' %>>For Sale</option>
+          </select>
+        </div>
+        <div>
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" placeholder="e.g. Jaipur" value="<%= query.city || '' %>" />
+        </div>
+        <button type="submit" class="btn btn--brick">Search</button>
+      </form>
+
+      <div id="map" style="margin-bottom: 4.8rem;"></div>
+
+      <p style="margin-bottom: 2.4rem; color: var(--color-text-muted); font-size: 1.4rem;">
+        <%= properties.length %> propert<%= properties.length === 1 ? 'y' : 'ies' %> found
+      </p>
+
+      <% if (properties && properties.length > 0) { %>
+        <div class="property-grid">
+          <% properties.forEach(property => { %>
+            <a href="/properties/<%= property.slug %>" class="property-card" data-lat="<%= property.location.coordinates[1] %>" data-lng="<%= property.location.coordinates[0] %>" data-title="<%= property.title %>">
+              <div class="property-card__img-wrap">
+                <img src="/img/properties/<%= property.imageCover %>" alt="<%= property.title %>" onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600'" />
+                <span class="property-card__badge <%= property.listingType === 'sale' ? 'property-card__badge--sale' : '' %>">
+                  For <%= property.listingType %>
+                </span>
+              </div>
+              <div class="property-card__body">
+                <h3 class="property-card__title"><%= property.title %></h3>
+                <div class="property-card__location">📍 <%= property.location.city || property.location.address %></div>
+                <div class="property-card__meta">
+                  <span><%= property.area %> <%= property.areaUnit %></span>
+                  <span><%= property.category %></span>
+                </div>
+                <div class="property-card__footer">
+                  <div class="property-card__price">
+                    ₹<%= property.price.toLocaleString('en-IN') %>
+                    <% if (property.listingType === 'rent') { %><span>/month</span><% } %>
+                  </div>
+                </div>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">No properties match your search. Try different filters.</div>
+      <% } %>
+    </div>
+  </section>
+
+<%- include('partials/footer') %>
+
+<% if (googleMapsApiKey) { %>
+<script>
+  function initPropertiesMap() {
+    const cards = document.querySelectorAll('.property-card[data-lat]');
+    const points = Array.from(cards).map(card => ({
+      lat: parseFloat(card.dataset.lat),
+      lng: parseFloat(card.dataset.lng),
+      title: card.dataset.title
+    })).filter(p => !isNaN(p.lat) && !isNaN(p.lng));
+
+    const center = points.length
+      ? points[0]
+      : { lat: 22.5726, lng: 88.3639 }; // fallback: India-ish default center
+
+    const map = new google.maps.Map(document.getElementById('map'), {
+      zoom: points.length ? 6 : 5,
+      center
+    });
+
+    const bounds = new google.maps.LatLngBounds();
+    points.forEach(p => {
+      const marker = new google.maps.Marker({ position: p, map, title: p.title });
+      bounds.extend(p);
+    });
+    if (points.length > 1) map.fitBounds(bounds);
+  }
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<%= googleMapsApiKey %>&callback=initPropertiesMap" async defer></script>
+<% } else { %>
+<script>
+  document.getElementById('map').innerHTML = '<div class="empty-state">Map view requires a Google Maps API key to be configured.</div>';
+</script>
+<% } %>

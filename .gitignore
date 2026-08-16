@@ -1,0 +1,7 @@
+node_modules/
+config.env
+.cache/
+public/img/properties/*
+!public/img/properties/.gitkeep
+*.log
+.DS_Store

@@ -1,0 +1,170 @@
+<%- include('partials/header') %>
+
+  <section class="hero" style="padding: 8rem 0 6rem;">
+    <div class="hero__inner">
+      <span class="hero__eyebrow">Sell or Rent Your Property</span>
+      <h1 class="hero__title" style="font-size: 4.4rem;">List with us. We'll bring the <em>buyers</em>.</h1>
+      <p class="hero__text">Submit your property details below. Your contact information stays private — buyers reach out through us, and we connect you only with serious, verified interest.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 90rem; margin: 0 auto;">
+      <div id="submit-alert"></div>
+      <div class="form-card">
+        <form id="submit-property-form">
+          <h3 style="font-size: 2rem; margin-bottom: 2rem;">Property Details</h3>
+
+          <div class="form-group">
+            <label for="s-title">Property Title</label>
+            <input type="text" id="s-title" placeholder="e.g. 3BHK House in Malviya Nagar" required />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div class="form-group">
+              <label for="s-category">Category</label>
+              <select id="s-category" required>
+                <option value="">Select category</option>
+                <option value="plot">Plot</option>
+                <option value="house">House</option>
+                <option value="shop">Shop</option>
+                <option value="farmhouse">Farmhouse</option>
+                <option value="commercial">Commercial</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="s-listingType">Rent or Sale</label>
+              <select id="s-listingType" required>
+                <option value="">Select type</option>
+                <option value="rent">For Rent</option>
+                <option value="sale">For Sale</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div class="form-group">
+              <label for="s-price">Price (₹)</label>
+              <input type="number" id="s-price" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="s-area">Area</label>
+              <input type="number" id="s-area" min="0" required />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div class="form-group">
+              <label for="s-areaUnit">Area Unit</label>
+              <select id="s-areaUnit">
+                <option value="sqft">Sq. Ft.</option>
+                <option value="sqyd">Sq. Yd.</option>
+                <option value="acre">Acre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="s-priceUnit">Price Type</label>
+              <select id="s-priceUnit">
+                <option value="total">Total Price</option>
+                <option value="per-month">Per Month</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="s-address">Full Address</label>
+            <input type="text" id="s-address" placeholder="Street, area, landmark" required />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div class="form-group">
+              <label for="s-city">City</label>
+              <input type="text" id="s-city" required />
+            </div>
+            <div class="form-group">
+              <label for="s-state">State</label>
+              <input type="text" id="s-state" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="s-description">Description</label>
+            <textarea id="s-description" placeholder="Describe the property — condition, nearby landmarks, amenities, why it's a good deal" required></textarea>
+          </div>
+
+          <h3 style="font-size: 2rem; margin: 3.2rem 0 2rem;">Your Contact Details</h3>
+          <p style="color: var(--color-text-muted); font-size: 1.4rem; margin-bottom: 2rem; margin-top: -1.2rem;">
+            🔒 This information is kept private. It is never shown publicly or shared with buyers directly — our team uses it to reach you once a genuine buyer is interested.
+          </p>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div class="form-group">
+              <label for="s-owner-name">Your Name</label>
+              <input type="text" id="s-owner-name" required />
+            </div>
+            <div class="form-group">
+              <label for="s-owner-phone">Your Phone Number</label>
+              <input type="tel" id="s-owner-phone" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="s-owner-email">Your Email (optional)</label>
+            <input type="email" id="s-owner-email" />
+          </div>
+
+          <button type="submit" class="btn btn--brick btn--block" id="submit-btn" style="margin-top: 1.2rem;">
+            Submit Property for Review
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+<%- include('partials/footer') %>
+<script>
+  document.getElementById('submit-property-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const alertBox = document.getElementById('submit-alert');
+    const originalText = btn.textContent;
+    btn.textContent = 'Submitting...';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('/api/v1/properties/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: document.getElementById('s-title').value,
+          category: document.getElementById('s-category').value,
+          listingType: document.getElementById('s-listingType').value,
+          price: Number(document.getElementById('s-price').value),
+          priceUnit: document.getElementById('s-priceUnit').value,
+          area: Number(document.getElementById('s-area').value),
+          areaUnit: document.getElementById('s-areaUnit').value,
+          description: document.getElementById('s-description').value,
+          imageCover: 'default-property.jpg',
+          location: {
+            coordinates: [0, 0],
+            address: document.getElementById('s-address').value,
+            city: document.getElementById('s-city').value,
+            state: document.getElementById('s-state').value
+          },
+          ownerName: document.getElementById('s-owner-name').value,
+          ownerPhone: document.getElementById('s-owner-phone').value,
+          ownerEmail: document.getElementById('s-owner-email').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Submission failed');
+
+      alertBox.innerHTML = `<div class="alert-banner alert-banner--success">${data.message}</div>`;
+      document.getElementById('submit-property-form').reset();
+    } catch (err) {
+      alertBox.innerHTML = `<div class="alert-banner alert-banner--error">${err.message}</div>`;
+    } finally {
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }
+  });
+</script>

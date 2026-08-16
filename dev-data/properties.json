@@ -1,0 +1,250 @@
+[
+  {
+    "title": "Residential Plot in Vijay Nagar",
+    "category": "plot",
+    "listingType": "sale",
+    "price": 1500000,
+    "priceUnit": "total",
+    "area": 2000,
+    "areaUnit": "sqft",
+    "description": "A well-located residential plot in a developing sector of Vijay Nagar, close to schools, hospitals, and the main road. Clear title, ready for construction.",
+    "location": {
+      "coordinates": [
+        75.8931,
+        22.7532
+      ],
+      "address": "Vijay Nagar, Indore, Madhya Pradesh",
+      "city": "Indore",
+      "state": "Madhya Pradesh"
+    },
+    "imageCover": "property-plot-indore.jpg",
+    "images": [],
+    "status": "available",
+    "featured": true,
+    "tokenAmount": 25000,
+    "owner": {
+      "name": "Rajesh Kumar",
+      "phone": "9826012345",
+      "email": "rajesh.kumar@example.com"
+    },
+    "approvalStatus": "approved",
+    "commissionPercentage": 2
+  },
+  {
+    "title": "3BHK Independent House, Malviya Nagar",
+    "category": "house",
+    "listingType": "rent",
+    "price": 25000,
+    "priceUnit": "per-month",
+    "area": 1800,
+    "areaUnit": "sqft",
+    "description": "Spacious 3BHK independent house with a private garden, covered parking for two cars, and modular kitchen. Located in a quiet, well-connected residential colony.",
+    "location": {
+      "coordinates": [
+        75.8081,
+        26.8535
+      ],
+      "address": "Malviya Nagar, Jaipur, Rajasthan",
+      "city": "Jaipur",
+      "state": "Rajasthan"
+    },
+    "imageCover": "property-house-jaipur.jpg",
+    "images": [],
+    "status": "available",
+    "featured": true,
+    "tokenAmount": 10000,
+    "owner": {
+      "name": "Sunita Sharma",
+      "phone": "9414023456",
+      "email": "sunita.sharma@example.com"
+    },
+    "approvalStatus": "approved",
+    "commissionPercentage": 2
+  },
+  {
+    "title": "Commercial Shop, MP Nagar Main Market",
+    "category": "shop",
+    "listingType": "rent",
+    "price": 18000,
+    "priceUnit": "per-month",
+    "area": 450,
+    "areaUnit": "sqft",
+    "description": "Ground-floor shop on a high-footfall street in MP Nagar's main market. Suitable for retail, showroom, or office use.",
+    "location": {
+      "coordinates": [
+        77.4344,
+        23.2337
+      ],
+      "address": "MP Nagar, Bhopal, Madhya Pradesh",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh"
+    },
+    "imageCover": "property-shop-bhopal.jpg",
+    "images": [],
+    "status": "available",
+    "featured": false,
+    "tokenAmount": 8000,
+    "owner": {
+      "name": "Anil Verma",
+      "phone": "9755034567",
+      "email": "anil.verma@example.com"
+    },
+    "approvalStatus": "approved",
+    "commissionPercentage": 2
+  },
+  {
+    "title": "Riverside Farmhouse near Udaipur",
+    "category": "farmhouse",
+    "listingType": "sale",
+    "price": 8500000,
+    "priceUnit": "total",
+    "area": 3,
+    "areaUnit": "acre",
+    "description": "A serene 3-acre farmhouse property on the outskirts of Udaipur, with mature fruit orchards, a functional borewell, and a lakeside view. Ideal for a weekend retreat or agritourism.",
+    "location": {
+      "coordinates": [
+        73.6862,
+        24.6212
+      ],
+      "address": "Badgaon Road, Udaipur, Rajasthan",
+      "city": "Udaipur",
+      "state": "Rajasthan"
+    },
+    "imageCover": "property-farmhouse-udaipur.jpg",
+    "images": [],
+    "status": "available",
+    "featured": true,
+    "tokenAmount": 100000,
+    "owner": {
+      "name": "Meena Rathore",
+      "phone": "9414045678",
+      "email": "meena.rathore@example.com"
+    },
+    "approvalStatus": "approved",
+    "commissionPercentage": 2
+  },
+  {
+    "title": "Office Space, Hinjewadi IT Park",
+    "category": "commercial",
+    "listingType": "rent",
+    "price": 45000,
+    "priceUnit": "per-month",
+    "area": 1200,
+    "areaUnit": "sqft",
+    "description": "Fully furnished office space in Hinjewadi's IT corridor, with dedicated parking, backup power, and 24x7 security access.",
+    "location": {
+      "coordinates": [
+        73.7389,
+        18.5912
+      ],
+      "address": "Hinjewadi Phase 1, Pune, Maharashtra",
+      "city": "Pune",
+      "state": "Maharashtra"
+    },
+    "imageCover": "property-office-pune.jpg",
+    "images": [],
+    "status": "available",
+    "featured": false,
+    "tokenAmount": 20000,
+    "owner": {
+      "name": "Prakash Deshmukh",
+      "phone": "9822056789",
+      "email": "prakash.d@example.com"
+    },
+    "approvalStatus": "approved",
+    "commissionPercentage": 2
+  },
+  {
+    "title": "Corner Plot, Bopal-Ghuma Road",
+    "category": "plot",
+    "listingType": "sale",
+    "price": 2200000,
+    "priceUnit": "total",
+    "area": 2500,
+    "areaUnit": "sqft",
+    "description": "A corner residential plot on Bopal-Ghuma Road, in a rapidly developing area with excellent connectivity to SG Highway.",
+    "location": {
+      "coordinates": [
+        72.4661,
+        23.0338
+      ],
+      "address": "Bopal-Ghuma Road, Ahmedabad, Gujarat",
+      "city": "Ahmedabad",
+      "state": "Gujarat"
+    },
+    "imageCover": "property-plot-ahmedabad.jpg",
+    "images": [],
+    "status": "available",
+    "featured": false,
+    "tokenAmount": 30000,
+    "owner": {
+      "name": "Kiran Patel",
+      "phone": "9909067890",
+      "email": "kiran.patel@example.com"
+    },
+    "approvalStatus": "approved",
+    "commissionPercentage": 2
+  },
+  {
+    "title": "2BHK Flat, Dharampeth",
+    "category": "house",
+    "listingType": "sale",
+    "price": 3800000,
+    "priceUnit": "total",
+    "area": 1050,
+    "areaUnit": "sqft",
+    "description": "A well-maintained 2BHK flat in Dharampeth, one of Nagpur's most established residential neighbourhoods, close to schools and markets.",
+    "location": {
+      "coordinates": [
+        79.0629,
+        21.1354
+      ],
+      "address": "Dharampeth, Nagpur, Maharashtra",
+      "city": "Nagpur",
+      "state": "Maharashtra"
+    },
+    "imageCover": "property-flat-nagpur.jpg",
+    "images": [],
+    "status": "available",
+    "featured": false,
+    "tokenAmount": 15000,
+    "owner": {
+      "name": "Sanjay Ingle",
+      "phone": "9765078901",
+      "email": "sanjay.ingle@example.com"
+    },
+    "approvalStatus": "approved",
+    "commissionPercentage": 2
+  },
+  {
+    "title": "Retail Shop, Ring Road Textile Market",
+    "category": "shop",
+    "listingType": "sale",
+    "price": 5500000,
+    "priceUnit": "total",
+    "area": 600,
+    "areaUnit": "sqft",
+    "description": "A ground-floor retail shop in Surat's established textile trading hub, with high footfall and strong resale value.",
+    "location": {
+      "coordinates": [
+        72.8447,
+        21.1959
+      ],
+      "address": "Ring Road, Surat, Gujarat",
+      "city": "Surat",
+      "state": "Gujarat"
+    },
+    "imageCover": "property-shop-surat.jpg",
+    "images": [],
+    "status": "available",
+    "featured": false,
+    "tokenAmount": 40000,
+    "owner": {
+      "name": "Ramesh Shah",
+      "phone": "9825089012",
+      "email": "ramesh.shah@example.com"
+    },
+    "approvalStatus": "approved",
+    "commissionPercentage": 2
+  }
+]
